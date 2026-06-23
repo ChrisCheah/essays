@@ -1,4 +1,4 @@
-# Channel AI Jobs: An Explainable AI Recommender for Internal Hiring
+# Shannon AI Jobs: An Explainable AI Recommender for Internal Hiring
 
 **Presenter:** WANG, HONGHAO  
 **Specialization:** Intelligent Computing (IC)  
@@ -7,7 +7,7 @@
 ---
 
 ## 0. Abstract
-This project presents **Channel AI Jobs**, an AI-powered recommender for internal hiring within a single company. Its purpose is to help job seekers find suitable internal positions and help HR build candidate-role connections more efficiently. The system analyzes resumes and job descriptions, performs AI matching, ranks candidates, and provides an **explainable score breakdown** with matched skills, missing skills, and recommended next actions. It applies intelligent computing — document parsing, LLM-based structured extraction, BERT embeddings, cosine similarity, and rule-based scoring — within a real, functional workflow.
+This project presents **Shannon AI Jobs**, an AI-powered recommender for internal hiring within a single company. Its purpose is to help job seekers find suitable internal positions and help HR build candidate-role connections more efficiently. The system analyzes resumes and job descriptions, performs AI matching, ranks candidates, and provides an **explainable score breakdown** with matched skills, missing skills, and recommended next actions. It applies intelligent computing — document parsing, LLM-based structured extraction, **SBERT (Sentence-BERT) embeddings**, cosine similarity, and rule-based scoring — within a real, functional workflow.
 
 ## 1. Introduction and Background
 Traditional internal recommendation is often slow, repetitive, and difficult to evaluate objectively. In many companies, HR staff still manually read and compare many resumes, which takes time and can be affected by subjective judgments. Keyword-based filtering is also limited: a candidate may have relevant experience, but if the resume does not contain the exact keyword, the system overlooks them. Meanwhile, job seekers receive limited feedback — they may know they were not selected but not which skills or requirements they are missing.
@@ -52,23 +52,23 @@ flowchart LR
 The matching pipeline applies several intelligent-computing components:
 1. **Document parsing** to extract text from PDF, DOCX, text, and markdown.
 2. **LLM-based structured extraction** of candidate skills, education, and experience, and of job requirements.
-3. **BERT embeddings** to convert resume and job-requirement text into semantic vectors.
+3. **SBERT (Sentence-BERT) embeddings** to convert resume and job-requirement text into semantic vectors.
 4. **Cosine similarity** to measure how close a candidate profile is to job requirements in meaning, not just keywords.
 5. **Rule-based scoring adjustment** for skills, experience, and education fit and missing critical requirements.
 6. **AI explanation generation** so users understand why a candidate matches or does not.
 
-The **hybrid final score** is composed of: **65%** from the Kimi/LLM panel score (holistic evaluation), **15%** from required-requirements coverage, **10%** from a structured candidate score, and **10%** from chunked semantic vector scoring, with **hard-gate penalties** applied when critical requirements are missing. This combination of semantic similarity and rule verification makes results more explainable and suitable than simple keyword matching.
+The **hybrid final score** is composed of: **65%** from the Kimi/LLM panel score (holistic evaluation), **15%** from required-requirements coverage, **10%** from a structured constraint score, and **10%** from chunked semantic vector scoring, with **hard-gate penalties** applied when critical requirements are missing. This combination of semantic similarity and rule verification makes results more explainable and suitable than simple keyword matching.
 
 ### 3.4 Workspaces & Privacy
 - **Job seeker workspace:** select a target role (with filters such as Python, AI, back end, and location), upload a resume, run AI matching, review ranked job recommendations (title, location, match score, match level), and open a detailed match panel (final score, breakdown, matched/missing skills, and AI explanation) answering "which roles suit me?" and "which skills should I improve?".
 - **Employer/HR workspace:** view open roles, create job posts (title, location, salary range, requirements, skills, summary, responsibilities, and nice-to-have items), load candidate rankings, filter by keyword/skill/minimum score, view candidate details and score components, and update the hiring stage (shortlist, interview, offer).
-- **Admin workspace:** manage demo employer accounts, reset demo state, control account provisioning, and use a debug drawer (FastAPI call logs, runtime signals, API request/response states) for development and demonstration.
+- **Admin workspace:** manage demo employer accounts, reset demo state, control account provisioning, and use a debug drawer (FastAPI call logs, coverage testing, runtime signals, API request/response states) for development and demonstration.
 - **Privacy & security:** before sending resume content to the LLM, the system masks personal information (phone number, email, home address, ID numbers), and role-based access control separates HR and admin functions.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
 - **Hybrid, weighted scoring:** combines LLM evaluation, requirement coverage, structured scoring, and semantic vectors with explicit weights and hard gates.
-- **Semantic matching beyond keywords:** BERT embeddings and cosine similarity capture meaning, surfacing relevant candidates that keyword filters miss.
+- **Semantic matching beyond keywords:** SBERT embeddings and cosine similarity capture meaning, surfacing relevant candidates that keyword filters miss.
 - **Explainable results:** matched/missing skills, score breakdown, and AI explanations make outcomes transparent for both sides.
 - **Privacy-preserving LLM use:** personal information is masked before any LLM call.
 - **Built-in debug tooling:** a debug drawer verifies frontend–backend–AI communication for development and demonstration.
@@ -95,7 +95,7 @@ The **hybrid final score** is composed of: **65%** from the Kimi/LLM panel score
 - **Path to market:** positioned for pre-commercialization as an internal employer recruitment tool, extendable with analytics and compliance controls.
 
 ## 8. Conclusions & Future Work
-Channel AI Jobs demonstrates intelligent computing in a functional, explainable internal-hiring recommender with usable workspaces and clear development potential. It combines document parsing, LLM extraction, semantic matching, hybrid weighted scoring, and privacy safeguards.
+Shannon AI Jobs demonstrates intelligent computing in a functional, explainable internal-hiring recommender with usable workspaces and clear development potential. It combines document parsing, LLM extraction, semantic matching, hybrid weighted scoring, and privacy safeguards.
 
 Forward-looking enhancements mentioned by the presenter include:
 1. **Completing the backend and improving explainability** with better test data.
@@ -105,5 +105,5 @@ Forward-looking enhancements mentioned by the presenter include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to pipeline, hybrid scoring, workspaces, and privacy.
-- The stack (FastAPI, Convex, Kimi LLM, BERT embeddings, cosine similarity) and the score weights (65/15/10/10 with hard gates) are taken directly from the presenter's statements.
-- The project name varied in the auto-transcript and is rendered as "Channel AI Jobs"; all weights and components are reported exactly as stated without inventing additional figures.
+- The stack (FastAPI, Convex, Kimi LLM, SBERT embeddings, cosine similarity) and the score weights (65/15/10/10 with hard gates) are confirmed against the architecture and scoring slides via OCR cross-validation.
+- The project name is corrected to "Shannon AI Jobs" (the transcript rendered it as "Channel"), the embedding model to SBERT, and the 10% structured component to a "constraint score" per the slides; all weights and components are reported exactly as shown.

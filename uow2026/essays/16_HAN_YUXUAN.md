@@ -33,9 +33,9 @@ If unresolved, detectors remain opaque, brittle, and impractical for real review
 
 ### 3.2 Method
 The system uses structured text features, a logistic-regression baseline classifier, and a weighted feature-matching mechanism:
-- **37 features in total**, including stylometric features (text length, vocabulary variation, function-word use, entropy-related signals) and behavior-oriented features (constraint markers, conclusion markers, transition markers, information markers, and hedging expressions).
-- **Logistic regression** was chosen over BERT/transformer models for practicality: it works well with numeric feature vectors, trains quickly, is easier to explain, and its coefficients help define feature weights.
-- **Feature matching:** each text is compared with a human centroid and an AI centroid in weighted feature space; the closer a sample is to the AI reference profile, the higher its matching score. Feature matching is a **direct part of the detection output**, not just a post-hoc explanation.
+- **37 features in total** (29 stylometric base features plus 8 added behavior-oriented features), including stylometric features (length and structure, lexical variation, punctuation/formatting, function-word behavior, entropy and repetition signals) and behavior-oriented, explanation-oriented markers (constraint markers, conclusion markers, transition markers, information markers, and hedging expressions).
+- **Logistic regression** was chosen over BERT/transformer models for practicality: it produces interpretable coefficients for feature weighting, trains quickly and is easy to refresh with limited project resources, and integrates naturally with the explicit feature-matching analysis.
+- **Feature matching:** each text becomes a weighted feature vector whose distances to a human centroid (dHuman) and an AI centroid (dAI) yield a matching score of dHuman / (dHuman + dAI), so the closer a sample is to the AI reference profile, the higher its score. Feature matching is a **direct part of the detection output** — a hybrid score combining the classifier score and the feature-matching score — not just a post-hoc explanation.
 
 ### 3.3 System Architecture & Modules
 The current system has five main modules over a local Flask + SQLite stack:
@@ -58,7 +58,7 @@ flowchart LR
 The end-to-end pipeline: a user submits an English text sample → the system extracts features into a structured vector → it computes a classifier score and a feature-matching score → it prepares explanations → the result is saved as a reviewable, exportable report.
 
 ### 3.4 Training & Results
-The default model is described as **"public v2 + DeepSeek"**, built from a public dataset and expanded with newly collected DeepSeek outputs. The pipeline filters samples by length, applies balanced sampling (capping human and per-source AI samples), merges the DeepSeek data, and splits into train/validation/test sets. The largest merged dataset contains **178,000 samples**, of which **464 usable rows** come from the DeepSeek collection. For the latest model, the presenter reports a validation score of **0.7970**, a test score of **0.7714**, and a **test F1 of 0.633**, noting that adding the new data kept the baseline stable while expanding coverage. The presenter frames this as a defendable baseline for further improvement, not a perfect final solution.
+The default model is described as **"public v2 + DeepSeek"** (`public_v2_plus_deepseek`), built from a public dataset and expanded with newly collected DeepSeek outputs. The pipeline filters samples by length, applies balanced sampling (capping human and per-source AI samples), merges the DeepSeek data, and splits into train/validation/test sets. The largest merged dataset contains **178,584 samples**, of which **464 usable rows** come from the DeepSeek collection. For the latest model, the presenter reports a validation ROC-AUC of **0.7970**, a test ROC-AUC of **0.8033**, a **test F1 of 0.7009**, and a test accuracy of **0.7714**, noting that adding the new data kept the baseline stable while expanding coverage. The presenter frames this as a defendable baseline for further improvement, not a perfect final solution.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
@@ -101,4 +101,4 @@ Forward-looking enhancements mentioned by the presenter include:
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to method, architecture, training, results, and demo.
 - The method (37 features, logistic regression, weighted feature matching), the Flask/SQLite stack, and the reported metrics are taken directly from the presenter's statements.
-- Numeric results (validation 0.7970, test 0.7714, F1 0.633, 178,000 samples, 464 DeepSeek rows) are reported exactly as stated; no additional numbers were invented.
+- Numeric results are corrected to the slide values via OCR cross-validation (validation ROC-AUC 0.7970, test ROC-AUC 0.8033, test F1 0.7009, test accuracy 0.7714, 178,584 samples, 464 DeepSeek rows); no additional numbers were invented.

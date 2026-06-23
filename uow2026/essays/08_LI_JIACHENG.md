@@ -32,35 +32,35 @@ These problems lead to maintenance delays, repeated communication, and declining
 
 ### 3.2 System Architecture & Technical Stack
 TrackKeeper is built as a cross-platform app accessible on mobile phones, web browsers, and tablets:
-- **Frontend:** React Native with Expo.
+- **Frontend:** React Native (TypeScript) with Expo and Expo Router for navigation.
 - **Backend:** Firebase, providing user authentication, repair-request data, chat messages, notifications, and image storage, with real-time data synchronization and cloud services.
-- **Platform services:** Firebase Authentication, Firebase Storage, push notifications, and payment/process recording.
+- **Platform services:** Firebase Authentication (REST), Firebase Storage, Expo Notifications for push, and a mock payment flow for payment/process recording.
 
 ```mermaid
 flowchart LR
     U[Tenants / Managers / Maintenance Staff<br/>Mobile · Web · Tablet] --> NET[Network Connection Layer]
     NET --> FB[Firebase Backend]
-    FB --> AUTH[Authentication]
+    FB --> AUTH[Authentication: Firebase Auth REST]
     FB --> DATA[(Repair Requests & Chat)]
     FB --> STORE[Image Storage]
-    FB --> NOTIF[Push Notifications]
-    FB --> PAY[Payment / Process Recording]
+    FB --> NOTIF[Expo Notifications]
+    FB --> PAY[Mock Payment / Process Recording]
 ```
 
 ### 3.3 System Modules & Multi-Role Workflows
-- **Tenant module:** submit requests (with fault category, a risk checklist that drives SLA/urgency classification, detailed description, and photo upload), view status via a progress bar, edit requests, filter history, and give ratings.
-- **Manager module:** approve tenant registrations, manage maintenance and staff accounts (suspend/reactivate), assign tasks to personnel with repair time, schedule/reschedule appointments, put requests on hold or resume them, and view a real-time analytics dashboard (status and property breakdowns, a six-month trend, work by category, a submission heatmap, and an income ranking of maintenance workers).
+- **Tenant module:** submit requests (with a fault category — Plumbing, Electrical, or General — a five-item risk checklist (safety hazard, active damage, essential service down, access/security risk, getting worse) that drives SLA/urgency classification, detailed description, and photo upload), view status via a progress bar, edit requests, filter history, and give ratings.
+- **Manager module:** approve tenant registrations, manage maintenance and staff accounts (suspend/reactivate), assign tasks to personnel with repair time, schedule/reschedule appointments, put requests on hold or resume them, and view a real-time analytics dashboard with live KPIs (total requests, open count, average rating, average resolution time) plus status and property breakdowns, a six-month trend, work by category, a submission heatmap, and an income ranking of maintenance workers.
 - **Maintenance personnel module:** receive assigned tasks, set an ETA time window, mark "I have arrived" and "start work", update ETA, and "mark complete"; view a work overview and earnings page (paid, pending, refunded amounts and job counts) plus job history.
 - **Communication, SLA, and data analysis modules:** chats, pictures, notices, and notifications are all saved in the same request, while SLA timing and analytics support monitoring of priority, processing time, and ratings.
 
-The demonstration showed the full lifecycle: a tenant submits a request and awaits manager approval; the manager assigns and schedules; the technician arrives, works, and marks the job complete; the manager confirms and pays the salary (e.g., two hours of work, RM60 material cost, RM220 total); and all parties communicate and confirm completion through chat.
+The demonstration showed the full lifecycle: a tenant submits a request and awaits manager approval; the manager assigns and schedules; the technician arrives, works, and marks the job complete; the manager confirms and processes payment (a mock payment flow in the demo; e.g., two hours of work, RM60 material cost, RM220 total); and all parties communicate and confirm completion through chat.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
 - **Single shared record per request:** chat, images, notices, and notifications are consolidated into one request, eliminating scattered communication.
 - **Risk-checklist-driven SLA:** a risk checklist on submission classifies urgency and drives SLA timing.
-- **Real-time status lifecycle:** assign, schedule, hold/resume, arrive, start, and complete states keep all roles synchronized.
-- **Integrated payment and earnings tracking:** managers pay salaries in-app, and technicians see paid/pending/refunded earnings.
+- **Real-time status lifecycle:** an explicit chain (Submitted → Assigned → Scheduled → On Hold → In Progress → Completed → Verified) keeps all roles synchronized.
+- **Integrated payment and earnings tracking:** managers process in-app payment requests (a mock payment flow in the demo), and technicians see paid/pending/refunded earnings.
 - **Operations analytics:** dashboards with trends, category breakdowns, submission heatmaps, and income rankings support management decisions.
 
 ## 5. Impacts & Benefits
@@ -95,5 +95,5 @@ Forward-looking enhancements consistent with the project direction include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to modules, architecture, and the end-to-end demo.
-- The stack (React Native + Expo, Firebase Auth/Storage, push notifications) and the three-role workflow are taken directly from the presenter's statements.
+- The stack (React Native + TypeScript + Expo/Expo Router, Firebase Auth REST/Storage, Expo Notifications, a mock payment flow) and the three-role workflow are taken directly from the presenter's statements, cross-validated against the slide OCR.
 - Figures shown in the demo (e.g., RM60 material cost, RM220 total) are reported only as stated; no additional metrics were invented.

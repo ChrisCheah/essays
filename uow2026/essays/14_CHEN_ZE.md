@@ -7,7 +7,7 @@
 ---
 
 ## 0. Abstract
-This project presents **Car Mine**, an intelligent car recommendation system built as a multi-role, front-end/back-end separated platform for displaying car information and generating intelligent recommendations. It supports four roles — regular users, dealers, brand administrators, and super administrators — each with independent permissions. The system's core is a weighted KNN recommendation engine with dynamic, priority-based feature weighting, complemented by a hybrid content-based + KNN recommender on the homepage, delivering personalized vehicle suggestions with transparent matching scores.
+This project presents **Car Mine**, an intelligent car recommendation system built as a multi-role, front-end/back-end separated platform for displaying car information and generating intelligent recommendations. It supports four roles — regular users, dealers, brand administrators, and super administrators — each with independent permissions. The system's core is a Pure (priority-weighted) KNN recommendation engine — labeled "Pure KNN" in the demo — with dynamic, priority-based feature weighting, complemented by a hybrid content-based + KNN recommender on the homepage, delivering personalized vehicle suggestions with transparent matching scores.
 
 ## 1. Introduction and Background
 Choosing a car involves balancing many factors — budget, vehicle type, fuel or electric consumption, space, and performance — and buyers often struggle to compare models objectively. Car Mine integrates car information display, intelligent search, comparison, and personalized recommendation into a single platform so users can quickly find suitable models, while dealers and administrators manage vehicle and brand data.
@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 ### 3.3 Recommendation Algorithms
-**Weighted KNN recommendation.** The system builds a feature vector from vehicle attributes — budget, wheelbase, fuel consumption, electric consumption, and horsepower — and applies **min-max normalization** to scale all values to 0–1, removing the influence of different units. It then applies **dynamic weight assignment** based on the user's priority selection across four preference dimensions (budget, space, energy consumption, horsepower):
+**Weighted KNN recommendation (shown as "Pure KNN" in the interface).** The system builds a feature vector from vehicle attributes — budget, wheelbase, fuel consumption, electric consumption, and horsepower — and applies **min-max normalization** to scale all values to 0–1, removing the influence of different units. It then applies **dynamic weight assignment** based on the user's priority selection across four preference dimensions (budget, space, energy consumption, horsepower):
 - **No priority:** all four weighted equally (25% each) for a balanced result.
 - **One priority:** the selected feature gets weight 0.4; the remaining three share 0.2 each.
 - **Two priorities:** 0.4 for the first, 0.3 for the second, and 0.15 each for the other two.
@@ -98,5 +98,5 @@ Forward-looking enhancements consistent with the project direction include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from roles to the detailed recommendation algorithms.
-- The four roles, the weighted KNN scheme (min-max normalization, weight rules, Euclidean distance), and the hybrid CB + KNN homepage logic are taken directly from the presenter's statements.
+- The four roles, the weighted KNN scheme (labeled "Pure KNN" on slides; min-max normalization, weight rules, Euclidean distance), and the hybrid CB + KNN homepage logic are confirmed against the demo slides via OCR cross-validation.
 - Numeric weight rules and the example (RM200,000 budget, petrol, 200 hp, 8 L) are reported exactly as stated; no additional metrics were invented.

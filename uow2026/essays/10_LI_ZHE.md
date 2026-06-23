@@ -31,25 +31,26 @@ If unresolved, beginners face slow progress, low engagement, and unequal access 
 - Provide a **comprehensive suite of learning modules** covering vocabulary building, grammar, listening comprehension, and speaking practice.
 
 ### 3.2 Proposed Solution & Key Features
-- **Comprehensive learning modules:** structured vocabulary, grammar, listening, and speaking content alongside interactive quizzes and multimedia to promote active learning.
+- **Comprehensive learning modules:** structured vocabulary, grammar, listening, and speaking content alongside interactive quizzes and multimedia to promote active learning (an initial release of 11 vocabulary units with 330 words, 11 grammar lessons, and 30 listening dialogues).
 - **Intelligent feedback mechanism:** real-time adaptive feedback on user input so learners can instantly identify, understand, and correct mistakes.
 - **AI-driven conversational practice:** speech recognition and natural language processing for real-time speaking and pronunciation practice.
 - **High accessibility:** deployed as a web platform requiring no installation, with an intuitive, user-friendly interface suited to beginners.
 
 ### 3.3 System Architecture & Modules
-The system supports two roles — **user** and **admin** — and is organized into functional modules over a content data layer:
+The system supports three roles — **Learner** (active participant), **Student** (view-only/guest), and **Admin** (content management and user promotion) — and is organized into functional modules over a content data layer, built on a **Supabase** backend with **Google OAuth 2.0** sign-in:
 - **Modules:** user management, administration, learning module, quiz module, and feedback module.
 - **Data layer:** vocabulary, grammar content, listening files, quiz questions, and feedback records.
 
 ```mermaid
 flowchart LR
-    U[Learner] --> APP[Bahasa Malaysia Web App]
+    U[Learner / Student] --> APP[Bahasa Malaysia Web App]
     A[Admin] --> APP
+    AUTH[Google OAuth 2.0] --> APP
     APP --> LM[Learning Module: Vocabulary, Grammar, Listening, Speaking]
     APP --> QZ[Quiz Module]
     APP --> FB[Feedback Module: Real-time Adaptive Feedback]
     APP --> AI[Speech Recognition + NLP: Speaking & Pronunciation]
-    APP --> DB[(Content: Vocabulary, Grammar, Audio, Quizzes, Feedback)]
+    APP --> DB[(Supabase: Vocabulary, Grammar, Audio, Quizzes, Feedback)]
 ```
 
 The demonstration showed bilingual language switching, Google sign-up, an admin panel (content manager to add/delete lessons and user management to promote learners to admin), a dashboard with a focus area and words to review, vocabulary lessons (e.g., colors), a grammar section with practice and on-demand help, a listening section with dialogues and transcripts, a speaking section to converse with the AI and practice pronunciation, a quiz module with unit tests and review of previously incorrect words, and a profile page tracking progress, badges, and achievements.
@@ -94,5 +95,5 @@ Forward-looking enhancements consistent with the project direction include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to objectives, features, architecture, and demo.
-- The two-role design, learning/quiz/feedback modules, AI speaking practice, and gamification are taken directly from the presenter's statements.
-- The transcript was noisy; terms (e.g., "Bahasa Malaysia", "speech recognition and NLP", "gamification") were normalized conservatively, and no metrics beyond those shown were invented.
+- The three-role design (Learner/Student/Admin), the Supabase backend with Google OAuth 2.0 sign-in, learning/quiz/feedback modules, AI speaking practice, and gamification are taken directly from the presenter's statements, cross-validated against the slide OCR.
+- The transcript was noisy; terms (e.g., "Bahasa Malaysia", "speech recognition and NLP", "gamification") were normalized conservatively, and the content counts (11 units / 330 words, 11 grammar lessons, 30 listening dialogues) are reported exactly as shown in the admin panel.

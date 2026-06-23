@@ -31,23 +31,23 @@ If unresolved, these issues cause stock-outs, lost revenue, unreliable reporting
 - Deliver an **automatic, simple, and cost-effective** system usable without special training.
 - Clearly **scope the domain** to standard everyday retail items (for example clothing, office supplies, and hardware), explicitly excluding perishables such as fresh food or medicine that require temperature control.
 - Provide **reporting and analytics** with downloadable tables for managers.
-- Enforce **role-based access** for admin and staff users.
+- Enforce **role-based access** (JWT session management, Bcrypt-hashed passwords) for Administrator and Cashier/Sales Staff users.
 
 ### 3.2 System Architecture & Technical Stack
 The system separates the frontend from the backend:
-- **Frontend:** React with Tailwind CSS (responsive UI and fast interactions).
-- **Backend:** Node.js with Express (business logic).
-- **Database:** MySQL (stores products, sales, and related data).
+- **Frontend:** React with Tailwind CSS (responsive UI and fast interactions), using Axios for API requests.
+- **Backend:** Node.js with Express (business logic), securing sessions with JWT and hashing passwords with Bcrypt.
+- **Database:** MySQL with the Sequelize ORM (stores products, sales, and related data; inventory tables update transactionally the moment an order is processed).
 
 A key design point is a **transactional checkout**: issuing the receipt and updating the stock number happen at the same time, so there are no double-counting errors during business hours.
 
 ```mermaid
 flowchart LR
-    U[Users: Admin / Staff] --> FE[React + Tailwind CSS UI]
-    FE -->|API Requests| BE[Node.js + Express]
+    U[Users: Administrator / Cashier] --> FE[React + Tailwind + Axios UI]
+    FE -->|API Requests| BE[Node.js + Express + JWT/Bcrypt]
     BE --> POS[Transactional POS Checkout]
-    BE --> DB[(MySQL: Products, Sales, Users)]
-    BE --> RPT[Reporting & Analytics]
+    BE --> DB[(MySQL + Sequelize ORM: Products, Sales, Users)]
+    BE --> RPT[Reporting & Analytics: Chart.js]
     BE --> ALERT[Low-Stock Alerts]
 ```
 
@@ -59,13 +59,13 @@ The system is divided into five connected modules:
 - **User management:** access levels for admins and cashiers/staff, plus discount campaign and security settings.
 - **Low-stock alert:** automatically raises a warning whenever an item is running low so the shop never runs out of key stock.
 
-Two user types are demonstrated: an **admin** with full control (dashboard, all modules, user and discount management) and a **staff** user restricted to permitted actions such as making sales and viewing their own sales history.
+Two user types are demonstrated: an **Administrator** with full control (dashboard, all modules, user and discount management) and a **Cashier (Sales Staff)** user restricted to permitted actions such as making sales and viewing their own sales history.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
 - **Transactional (atomic) checkout:** receipt printing and stock deduction occur together, preventing double-counting and stock discrepancies during busy hours.
-- **Integrated damage tracking:** broken or damaged items are logged with details and history, supporting both accuracy and waste reduction (SDG 12).
-- **Rich analytics dashboard:** multiple chart types (line, pie, and bar charts) plus top-selling and low-stock summaries, with selectable hourly, daily, weekly, and monthly views.
+- **Integrated damage tracking (reverse logistics):** broken or damaged items are logged with custom notes and image links to deter count tampering, supporting both accuracy and waste reduction (SDG 12).
+- **Rich analytics dashboard:** Chart.js powers 12 interactive analytics sub-tabs (line, pie, and bar charts) plus top-selling and low-stock summaries, with selectable hourly, daily, weekly, and monthly views and CSV export.
 - **Configurable discount campaigns:** time-bound promotions (for example a New Year discount) that apply automatically at checkout.
 
 ## 5. Impacts & Benefits
@@ -100,5 +100,5 @@ Forward-looking enhancements consistent with the project direction include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's structure from problem to solution, demonstration, and impact.
-- The technical stack (React + Tailwind, Node.js + Express, MySQL) and the five modules are taken directly from the presenter's stated design and live demo.
+- The technical stack (React + Tailwind + Axios, Node.js + Express with JWT/Bcrypt, MySQL with the Sequelize ORM) and the five modules are taken directly from the presenter's stated design and live demo, cross-validated against the slide OCR.
 - Where the auto-transcript was noisy, terms were normalized conservatively (e.g., "transactional checkout", "damage tracking", "discount campaigns") without inventing metrics or components not shown.

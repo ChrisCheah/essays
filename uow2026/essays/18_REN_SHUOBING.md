@@ -7,7 +7,7 @@
 ---
 
 ## 0. Abstract
-This project presents a computer-vision emotion recognition system designed not as a diagnostic tool but as a **rigorous research instrument prototype** that turns real webcam frames into verifiable, reviewable session evidence. Whereas traditional emotion recognition stops at labeling a face as a single emotion, this system contributes a **temporal analysis stack** — entropy-weighted fusion, EMA smoothing, and a consensus event detector — that converts a raw video stream into smoothed probability traces, detected events, and clinical-grade metrics and charts. The system is explicitly positioned to support, not replace, human clinical judgment.
+This project presents a computer-vision emotion recognition system designed not as a diagnostic tool but as a **rigorous research instrument prototype** that turns real webcam frames into verifiable, reviewable session evidence. Whereas traditional emotion recognition stops at labeling a face as a single emotion, this system contributes a **temporal analysis stack** — over a DeepFace + Gemini emotion ensemble, entropy-weighted fusion, EMA smoothing, and a consensus event detector — that converts a raw video stream into smoothed probability traces, detected events, and clinical-grade metrics and charts. The system is explicitly positioned to support, not replace, human clinical judgment.
 
 ## 1. Introduction and Background
 Traditional emotion recognition often stops at simple image classification, labeling a face as "happy" or "sad." However, this provides limited value in real-world clinical research, where the core problem is **temporal evidence quality** — how reliably emotional signals can be tracked and reviewed over time.
@@ -30,23 +30,24 @@ If unresolved, emotion data cannot serve as trustworthy, reviewable evidence in 
 The core contribution is a temporal analysis stack built around the emotion classifier:
 - **Entropy-weighted fusion** to reduce the influence of unreliable per-frame detector outputs.
 - **EMA (exponential moving average) smoothing** with α = 0.2 to eliminate frame-to-frame flicker.
-- **Consensus event detection** combining Z-score, CUSUM, and PELT, capturing both abrupt micro-expressions and sustained affective changes without generating false positives.
+- **Consensus event detection** combining a sliding-window Z-score, CUSUM, and an optional PELT consensus, capturing both abrupt micro-expressions and sustained affective changes without generating false positives.
 
 ### 3.2 System Architecture & Technical Stack
 The system uses a decoupled architecture and follows a strict data contract:
 - **Frontend:** React.
 - **Backend:** Flask API.
 - **Authentication:** Supabase backend service calling the Google OAuth 2.0 API for secure, immediate authentication.
-- **Emotion analysis:** DeepFace, outputting a probability distribution over seven facial emotions (not a one-hot label) to enable uncertainty-aware fusion.
+- **Face detection & emotion analysis:** a RetinaFace/MTCNN-style face detector feeds an **ensemble of DeepFace and Gemini**, each outputting a probability distribution over seven facial emotions (not a one-hot label), combined by entropy-weighted blending to enable uncertainty-aware fusion.
 - **Data contract:** raw frames → probabilities → smoothed search traces → events → clinical metrics and charts.
 - **Async processing:** sync-job polling ensures hybrid tasks like PDF report generation do not block the video acquisition interface.
 
 ```mermaid
 flowchart LR
-    CAM[Webcam Frames] --> DF[DeepFace: 7-Emotion Probabilities]
-    DF --> FUSE[Entropy-Weighted Fusion]
+    CAM[Webcam Frames] --> FD[RetinaFace/MTCNN Face Detection]
+    FD --> ENS[Ensemble: DeepFace + Gemini 7-Emotion Probabilities]
+    ENS --> FUSE[Entropy-Weighted Fusion]
     FUSE --> EMA[EMA Smoothing α=0.2]
-    EMA --> EVT[Consensus Detector: Z-score + CUSUM + PELT]
+    EMA --> EVT[Consensus Detector: Sliding Z-score + CUSUM + optional PELT]
     EVT --> MET[Clinical Metrics & Charts]
     MET --> RPT[Markdown / PDF Reports]
     AUTH[Supabase + Google OAuth 2.0] --> APP[React + Flask API]
@@ -63,8 +64,8 @@ flowchart LR
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
-- **Temporal evidence stack:** entropy-weighted fusion, EMA smoothing, and a Z-score/CUSUM/PELT consensus detector move beyond single-frame classification.
-- **Uncertainty-aware fusion:** seven-emotion probability distributions model complex, blended clinical emotions instead of one-hot labels.
+- **Temporal evidence stack:** entropy-weighted fusion, EMA smoothing, and a sliding Z-score/CUSUM/optional-PELT consensus detector move beyond single-frame classification.
+- **Uncertainty-aware ensemble fusion:** a DeepFace + Gemini ensemble produces seven-emotion probability distributions that model complex, blended clinical emotions instead of one-hot labels.
 - **Medical-grade metrics:** eight metrics tie temporal patterns to clinically meaningful indicators.
 - **Integrity safeguards:** FaceNet anti-spoofing and probability-only storage protect both diagnostic integrity and patient privacy.
 - **Non-blocking pipeline:** sync-job polling keeps report generation from interrupting live acquisition.
@@ -101,5 +102,5 @@ Forward-looking directions consistent with the presentation include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to the temporal stack, architecture, clinical workflow, and limitations.
-- The methods (entropy-weighted fusion, EMA α=0.2, Z-score/CUSUM/PELT consensus, DeepFace, FaceNet anti-spoofing) and stack (React, Flask, Supabase + Google OAuth 2.0) are taken directly from the presenter's statements.
+- The methods (entropy-weighted fusion, EMA α=0.2, sliding Z-score/CUSUM/optional-PELT consensus, a DeepFace + Gemini emotion ensemble with RetinaFace/MTCNN face detection, FaceNet anti-spoofing) and stack (React, Flask, Supabase + Google OAuth 2.0) are confirmed against the IC-components and architecture slides via OCR cross-validation.
 - The project's acronym was not clearly audible in the auto-transcript and is therefore described rather than guessed; the "seven emotions" and "eight metrics" counts are reported as stated.

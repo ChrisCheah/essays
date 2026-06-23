@@ -36,18 +36,18 @@ Target users are commuters, university students, university staff, and office wo
 
 ### 3.2 System Architecture & Technical Stack
 The system follows a three-tier mobile web architecture and applies green software engineering principles (lightweight scheduling and avoiding unnecessary heavy processing):
-- **Presentation layer:** React with TypeScript and Vite — pages including home, record, friends, and profile.
-- **Application layer:** Node.js with Express, providing REST APIs for authentication, records, friends, reports, notifications, and maps; authentication protects user-specific data.
-- **Data layer:** MongoDB as the primary database (users, commute records, notifications), with local/cache storage for recovery and offline support, a backend map proxy for route confirmation, and a scheduled backend process for weekly report generation.
+- **Presentation layer:** React 19 with TypeScript and Vite — pages including home, record, friends, and profile.
+- **Application layer:** Node.js with Express, providing REST APIs for authentication, records, friends, reports, notifications, and maps; the APIs are served over HTTPS with JWT, and authentication protects user-specific data.
+- **Data layer:** MongoDB as the primary database (users, records, friendships, weeklyReports, notifications), with localStorage and SQL.js for recovery and offline support, a backend map proxy and geocoding service for route confirmation, and a node-cron scheduled backend process for weekly report generation.
 
 ```mermaid
 flowchart LR
-    U[Commuters / Students / Staff] --> PL[React + TypeScript + Vite: Home, Record, Friends, Profile]
-    PL -->|REST APIs| AL[Node.js + Express: Auth, Records, Reports, Notifications, Maps]
+    U[Commuters / Students / Staff] --> PL[React 19 + TypeScript + Vite: Home, Record, Friends, Profile]
+    PL -->|REST APIs over HTTPS + JWT| AL[Node.js + Express: Auth, Records, Reports, Notifications, Maps]
     AL --> CALC[Carbon & Calorie Calculation Engine]
-    AL --> MAP[Backend Map Proxy: Route Confirmation]
-    AL --> DB[(MongoDB: Users, Records, Notifications)]
-    SCHED[Scheduled Process] --> AL
+    AL --> MAP[Map Proxy + Geocoding Service: Route Confirmation]
+    AL --> DB[(MongoDB: Users, Records, Friendships, WeeklyReports, Notifications)]
+    SCHED[node-cron Scheduler] --> AL
     AL --> REP[Weekly Reports & Notifications]
 ```
 
@@ -57,18 +57,18 @@ The system is divided into seven main modules:
 - **Commute record:** record trips using preset routes or custom routes and view commute history.
 - **Carbon calculation:** computes carbon emissions and carbon savings.
 - **Statistics/trends:** distribution charts, trend prediction, and summaries.
-- **Gamification:** badges, points, and challenges.
+- **Gamification:** badges, points, levels and XP, streaks (e.g. 30-day and 100-day), and challenges.
 - **Friends/leaderboard:** friend requests, search, and leaderboards.
 - **Weekly report and notification:** automated weekly reports, feedback, and in-app notifications.
 
-The demonstration showed login, a home dashboard (today's carbon data and recommendations), the record page with preset routes (e.g., Georgetown to a destination) and custom routes with automatic distance calculation across transport modes (car, motorcycle, bus, walking), a statistics page (carbon saved, total distance, trips, goal setting, transport distribution chart, commute-time heatmap, and trend/benefit charts), achievements/badges, friends and leaderboard, and a profile page with English/Chinese language switching and notification toggles.
+The demonstration showed login, a home dashboard (today's carbon data and recommendations), the record page with preset routes (e.g., Georgetown to a destination) and custom routes with automatic distance calculation across transport modes (petrol car, electric vehicle, carpool, motorcycle, bus, train/LRT, walking, and cycling, with electric vehicle and carpool eco-labeled as low-carbon options), a statistics page (carbon saved, total distance, trips, goal setting, transport distribution chart, commute-time heatmap, and trend/benefit charts), achievements/badges, friends and leaderboard, and a profile page with English/Chinese language switching and notification toggles.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
 - **Green software engineering approach:** lightweight, scheduled algorithms that avoid unnecessary heavy processing.
 - **Dual commute logging modes:** users select precise preset routes or enter custom start/end points with automatic distance calculation, reducing input burden.
 - **Combined carbon + calorie engine:** the system calculates carbon emission, carbon saving, and calorie benefit together, linking environmental and health feedback.
-- **Gamified behavior reinforcement:** badges, points, weekly goals, and a weekly green score motivate repeat use.
+- **Gamified behavior reinforcement:** badges, points, levels and XP, streaks, weekly goals, and a weekly green score motivate repeat use.
 - **Automated weekly feedback loop:** scheduled weekly reports and in-app notifications close the loop between recording and behavior change.
 
 ## 5. Impacts & Benefits
@@ -103,5 +103,5 @@ Forward-looking enhancements mentioned by the presenter include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's structure from problem and gaps to modules, architecture, demo, and entrepreneurship.
-- The technical stack (React + TypeScript + Vite, Node.js + Express, MongoDB, backend map proxy, scheduled reports) and the seven modules are taken directly from the presenter's statements.
+- The technical stack (React 19 + TypeScript + Vite, Node.js + Express over HTTPS/JWT, MongoDB with SQL.js offline support, map proxy + geocoding service, node-cron scheduled reports) and the seven modules are taken directly from the presenter's statements, cross-validated against the slide OCR.
 - Noisy auto-transcript terms (e.g., "backend map proxy", "carbon saving", "leaderboard") were normalized conservatively; SDG references and module names follow the video without invented metrics.

@@ -37,32 +37,32 @@ If unresolved, students misunderstand technical material and lose time and motiv
 - **Code-preserving translation** that maintains original code formatting and readability.
 - **Side-by-side bilingual comparison** for a true bilingual learning experience.
 - **Quiz-based exercises** and progress tracking integrated into the same workflow.
-- **Multilingual support** including Chinese, French, Japanese, Korean, Arabic, and Malay.
+- **Multilingual support:** the demonstrated translation languages were English, Chinese (Simplified), and French, with an admin workflow to add further languages.
 - A **simple, user-friendly interface** for students and self-learners.
 
 ### 3.3 System Architecture & Technical Stack
 - **Frontend:** Vite with HTML, CSS, and JavaScript.
 - **Backend:** Spring Boot 3, Java 17, Spring Data JPA, and Hibernate.
-- **Translation:** integration of two translation APIs (including the LibreTranslate API) combined with a custom terminology dictionary.
+- **Translation:** integration of two translation APIs — the **Youdao API** and the **LibreTranslate API** — combined with a custom terminology dictionary.
 - **Database:** MySQL for storing learning-related data.
 
 ```mermaid
 flowchart LR
     U[Users: Student / Admin] --> FE[Vite + HTML/CSS/JS]
     FE -->|Requests| BE[Spring Boot 3 / Java 17 / JPA + Hibernate]
-    BE --> TR[Translation APIs incl. LibreTranslate + Custom Glossary]
+    BE --> TR[Youdao + LibreTranslate APIs + Custom Glossary]
     BE --> DB[(MySQL: Tutorials, Quizzes, Progress)]
 ```
 
 ### 3.4 Modules & Multi-Role Workflows
-- **Student:** browse tutorials, switch display language, use a code playground to run code, view side-by-side bilingual comparison, mark lessons as complete with progress tracking, and complete exercises (multiple choice and fill-in-the-blank with explanations, plus video content).
-- **Admin:** manage tutorial links (add/edit/delete), add new tutorials and translate content into one or all languages, manage categories, maintain a custom translation dictionary for terms that APIs cannot translate accurately, manage quizzes (six question types) and video uploads, and use a translation API comparison tool that runs two APIs (plus the custom glossary) side by side to verify accuracy.
+- **Student:** browse tutorials, switch display language, use a code playground to run code in multiple languages (Python 3.14, Java JDK 22, C++ and C via GCC 13.2, and JavaScript on Node 20), view side-by-side bilingual comparison, mark lessons as complete with progress tracking, and complete exercises (multiple choice and fill-in-the-blank with explanations, plus video content).
+- **Admin:** manage tutorial links (add/edit/delete), add new tutorials and translate content into one or all languages, manage categories, maintain a custom translation dictionary for terms that APIs cannot translate accurately, manage quizzes (seven question types: multiple choice, fill-in-the-blank, code completion, code understanding, coding, debugging, and ordering) and video uploads, and use a translation comparison tool that runs three outputs side by side — Youdao, LibreTranslate, and LibreTranslate with the custom global glossary — to verify accuracy.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
 - **Code-preserving technical translation:** original code structure and readability are maintained during translation.
 - **Custom terminology dictionary:** administrators add domain terms so programming vocabulary translates correctly where general APIs fail.
-- **Translation API comparison tool:** evaluators can compare outputs from two translation APIs plus the custom glossary to validate accuracy.
+- **Translation API comparison tool:** evaluators can compare three outputs — Youdao, LibreTranslate, and LibreTranslate with the custom glossary — to validate accuracy.
 - **Unified learning workflow:** translation, bilingual comparison, exercises, and progress tracking live in one platform.
 - **Integrated code playground:** learners can run code alongside translated tutorials.
 
@@ -98,5 +98,5 @@ Forward-looking enhancements consistent with the project direction include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to features, stack, and the student/admin demo.
-- The stack (Vite, Spring Boot 3, Java 17, JPA/Hibernate, MySQL, LibreTranslate plus a second translation API) and the supported languages are taken directly from the presenter's statements.
-- Where a translation API name was unclear in the transcript, it was described conservatively as "a translation API" without inventing a specific product.
+- The stack (Vite, Spring Boot 3, Java 17, JPA/Hibernate, MySQL, and the Youdao and LibreTranslate translation APIs) and the demonstrated languages (English, Chinese Simplified, French) are confirmed against the presentation's stack, UI, and admin-tool slides via OCR cross-validation.
+- The earlier transcript-based claim of six target languages was corrected to the three demonstrated on screen; the code playground, seven quiz types, and three-way comparison tool are reported as shown.

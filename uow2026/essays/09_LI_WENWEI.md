@@ -33,7 +33,7 @@ These issues reduce operational efficiency and user satisfaction across campus s
 - Maintain **security through role-based permissions** so users access only relevant functions.
 
 ### 3.2 System Architecture & Design
-SCMS is a web-based platform built around a centralized architecture with a shared database serving all functional modules. It is designed for **four user roles** — students, lecturers, managers, and administrators — with **role-based access control (RBAC)** ensuring each role sees only the functions relevant to its responsibilities. Management dashboards use **ECharts** for data visualization.
+SCMS is a web-based platform built around a centralized architecture with a shared database serving all functional modules. It is designed for **four user roles** — students, lecturers, managers, and administrators — with **role-based access control (RBAC)** ensuring each role sees only the functions relevant to its responsibilities. Identities are namespaced by role through dedicated email domains (`@scms.stu.cn` for students, `@scms.tea.cn` for teachers, `@scms.man.cn` for administrative staff). Management dashboards use **ECharts** for data visualization, and the platform uses **real-time WebSocket push** so updates propagate live across concurrent sessions.
 
 ```mermaid
 flowchart LR
@@ -42,24 +42,28 @@ flowchart LR
     M[Manager] --> APP
     A[Administrator] --> APP
     APP --> RBAC[Role-Based Access Control]
-    APP --> MODS[Modules: Attendance, Complaints, Courses, Notifications, Analytics]
+    APP --> WS[Real-time WebSocket Push]
+    APP --> AI[AI Campus Assistant: RULE / ACTION / EXECUTE]
+    APP --> MODS[Modules: Attendance, Complaints, Courses, Billing, Dormitory, Notifications, Analytics]
     MODS --> DB[(Centralized Shared Database)]
 ```
 
 ### 3.3 System Modules & Multi-Role Workflows
-- **Student:** a dashboard summarizing attendance status, enrolled courses, notifications, and complaint records; course management; a schedule/timetable; QR-code attendance check-in; a billing center for course fees and payment; and complaint submission with status tracking.
-- **Lecturer:** create attendance sessions and take/monitor attendance in real time, review attendance statistics to identify students with low attendance, and access the course center.
+- **Student:** a dashboard summarizing attendance status, enrolled courses, notifications, and complaint records; course management; a schedule/timetable; QR-code attendance check-in (where the scannable code carries a short validity window, e.g. a 15-minute expiry, to prevent reuse); a billing center for course, textbook, and dormitory fees with multiple payment methods (Alipay, WeChat, Bank Card, and Campus Card); and complaint submission with status tracking (Pending → Processing → Resolved).
+- **Lecturer:** create attendance sessions and take/monitor attendance in real time, review attendance statistics where students below a 70% attendance threshold are highlighted in red, and access the course center.
 - **Manager:** a visual analytics dashboard (ECharts) for attendance statistics, complaint summaries, and operational indicators, plus the ability to reply to and update student complaints.
-- **Administrator:** the highest authority — user account management, semesters, courses, classrooms, course catalogs, schedules, building/dormitory management, and publishing announcements.
+- **Administrator:** the highest authority — user account management, semesters, courses, classrooms, course catalogs, schedules, building/dormitory management (room assignments and move-in tracking), and publishing announcements.
+- **AI Campus Assistant (all roles):** an implemented in-app assistant that answers common questions locally and prepares controlled actions requiring confirmation, operating across rule-based answers, prepared actions, and confirmed execution (e.g. a lecturer asking it to “show attendance overview for course CS102”).
 
 The demonstration showed end-to-end data centralization: a student's QR attendance submission immediately appears to the lecturer, and a student's complaint about a classroom projector appears in the manager's interface for reply, with the status visible to the student in real time.
 
 ## 4. Innovativeness & Engineering Innovation
 *(Rubric: Innovativeness, Innovation and Creativity)*
-- **QR-code attendance:** replaces manual roll-call and paper sheets with digital verification stored instantly in the database, improving accuracy and reducing administrative workload.
-- **Real-time cross-module centralization:** attendance and complaint data submitted by one role become immediately visible to the relevant role.
-- **Transparent complaint workflow:** students track complaint progress without contacting multiple departments.
-- **Analytics-driven supervision:** ECharts dashboards help managers spot trends and support decision-making.
+- **QR-code attendance:** replaces manual roll-call and paper sheets with digital verification stored instantly in the database, with short-lived (e.g. 15-minute) codes to prevent reuse, improving accuracy and reducing administrative workload.
+- **Real-time cross-module centralization:** attendance and complaint data submitted by one role become immediately visible to the relevant role via WebSocket push.
+- **Embedded AI Campus Assistant:** a confirmation-gated assistant (rule → action → execute) handles routine campus queries and prepares controlled actions in-app.
+- **Transparent complaint workflow:** students track complaint progress (Pending → Processing → Resolved) without contacting multiple departments.
+- **Analytics-driven supervision:** ECharts dashboards and the 70%-attendance red-flagging help managers and lecturers spot trends and support decision-making.
 - **Role-based unified access:** RBAC consolidates academic and campus services securely in one platform.
 
 ## 5. Impacts & Benefits
@@ -88,11 +92,11 @@ SCMS demonstrates how modern software engineering can improve campus operations 
 
 Forward-looking enhancements mentioned by the presenter include:
 1. A **dedicated mobile application** for greater accessibility.
-2. **AI-based assistants** and more advanced attendance technologies.
+2. **More advanced attendance technologies** (e.g., facial or geofenced check-in) building on the existing QR and AI-assistant features.
 3. **Cloud deployment** for scalability and reliability.
 
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from motivation to objectives, modules, and the multi-role demo.
-- The four roles, RBAC, QR-code attendance, ECharts analytics, and centralized shared database are taken directly from the presenter's statements.
-- Noisy auto-transcript terms (e.g., "RBAC", "ECharts", "billing center") were normalized conservatively; no metrics beyond those shown were invented.
+- The four roles, RBAC, QR-code attendance, ECharts analytics, real-time WebSocket push, the embedded AI Campus Assistant, billing/dormitory modules, and the centralized shared database are confirmed against the presentation's demo and dashboard slides via OCR cross-validation.
+- Specific values shown on slides (15-minute QR validity, 70% attendance red-flag threshold, role-namespaced email domains, Alipay/WeChat/Bank Card/Campus Card payment methods) are reported as displayed; no metrics beyond those shown were invented.

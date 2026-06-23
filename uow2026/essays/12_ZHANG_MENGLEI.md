@@ -34,8 +34,9 @@ The platform connects all parties through a four-step workflow:
 4. **Resident rates** the service, and the order is closed.
 
 ### 3.2 System Architecture & Technical Stack
-The system follows a three-tier architecture — a frontend the user interacts with, a backend handling business logic, and a database layer storing all data — with the frontend communicating with the backend through APIs:
-- **Frontend:** Vue with Element UI.
+The system follows a three-tier architecture — a frontend the user interacts with, a backend handling business logic, and a database layer storing all data — with the frontend communicating with the backend through REST APIs:
+- **Frontend:** Vue.js 2 with Element UI.
+- **Backend:** FastAPI (Python) with the SQLAlchemy ORM, organized in a Controller-Service-DAO pattern over a 23-table relational schema and exposing REST APIs.
 - **Database:** MySQL for application data.
 - **Session & settings store:** Redis for login sessions and system settings (JWT tokens stored in Redis).
 - **Web server / gateway:** Nginx to connect users to the system.
@@ -44,17 +45,15 @@ The system follows a three-tier architecture — a frontend the user interacts w
 ```mermaid
 flowchart LR
     U[Resident / Manager / Staff / Admin] --> NGX[Nginx]
-    NGX --> FE[Vue + Element UI]
-    FE -->|APIs| BE[Backend Business Logic + JWT Auth]
+    NGX --> FE[Vue.js 2 + Element UI]
+    FE -->|REST APIs| BE[FastAPI Backend: Controller-Service-DAO + SQLAlchemy + JWT Auth]
     BE --> RDS[(Redis: JWT Sessions & Settings)]
     BE --> DB[(MySQL: Orders, Users, Logs)]
 ```
 
-> Note: the backend framework name was not clearly audible in the presentation; the components reported here (MySQL, Redis, Nginx, JWT, RSA, Bcrypt) are those explicitly stated.
-
 ### 3.3 Modules & Multi-Role Workflows
 A dynamic, **role-based access control** menu is loaded from the database, so each role only sees relevant features:
-- **Resident:** dashboard (total/pending/closed counts), order manager to submit requests (title, description, location, contact phone, category — electrical, plumbing, door, window, public facility, others — urgency level, and photo upload), view request details, and rate completed work (1–5 stars with comment).
+- **Resident:** dashboard (total/pending/closed counts), order manager to submit requests (title, description, location, contact phone, category — one of eight: ELECTRICAL, PLUMBING, DOOR_WINDOW, HVAC, CIVIL_WORKS, PUBLIC_FACILITY, FIRE_SAFETY, OTHER — urgency level (LOW, NORMAL, URGENT, CRITICAL), and photo upload), view request details, and rate completed work (1–5 stars with comment).
 - **Property manager:** dashboard of all orders, a dispatch manager with search and filtering by category, state, and date range, and request assignment (setting urgency and selecting staff).
 - **Maintenance staff:** a task manager showing assigned tasks, "start" (status → in progress with recorded start time) and "end task" (entering repair cost and remarks, status → finished).
 - **Admin:** user management (CRUD and search), role manager (create roles and control permissions), notice management (publish notices visible on all dashboards), operation logs, login logs (username, IP, browser, OS, success), and maintenance records.
@@ -79,7 +78,7 @@ Each step automatically sends email notifications to the relevant party, and sta
 
 ## 6. Practicality & Scalability
 *(Rubric: Practicality)*
-- **Deployment readiness:** the presenter states the current version is fully functional and ready for deployment.
+- **Deployment readiness:** the presenter states the current version is fully functional and ready for deployment, with all 10 functional test cases passing on a 100% open-source, $0-licensing stack.
 - **Performance and security:** Redis-backed sessions, Nginx, and layered security support reliable operation.
 - **Scalability:** the role-based design and three-tier architecture provide a foundation for multi-property support.
 - **Constraints:** features such as a mobile app, password recovery, and multi-property support remain future work.
@@ -101,5 +100,5 @@ Forward-looking enhancements mentioned by the presenter include:
 ## 9. Quality Gate Before Finalizing
 *(Rubric: Content and Clarity, Presentation Skills)*
 - The essay follows the presentation's flow from problem to workflow, architecture, and the four-role demo.
-- The components explicitly stated (Vue + Element UI, MySQL, Redis, Nginx, JWT, RSA, Bcrypt) and the four-step workflow are taken directly from the presenter.
-- Because the backend framework name was not clearly audible, it was described conservatively rather than guessed; SDG references follow the video.
+- The components are confirmed against the technology-stack and architecture slides via OCR cross-validation: Vue.js 2 + Element UI, FastAPI (Python) with SQLAlchemy and a Controller-Service-DAO layering over a 23-table schema, MySQL, Redis, Nginx, JWT, RSA, and Bcrypt, plus the four-step workflow.
+- The backend framework (FastAPI), previously unclear in the transcript, is now confirmed from the slide; the 10 passing test cases and SDG references follow the video.
