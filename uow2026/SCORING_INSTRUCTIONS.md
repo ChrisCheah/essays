@@ -62,7 +62,18 @@ For Column C1..C9, Include the precise reasoning for each category using this ex
 
 ---
 
-## 4. Best Practices for Automated Evaluators
+## 4. Updating the Industry Panel Excel File
+After finalizing the scores in `FinalScore.MD` or `CopilotScore.MD`, synchronize the data with the official evaluation spreadsheet:
+
+- **Target File:** `uow2026\Judging Rubrics for Industry Panel.xlsx`
+- **Scoring Scale Conversion:** The Markdown file uses a **0–10 scale** for readability, while the Excel file requires a **0–100 scale** for each category. **Multiply all individual category scores by 10** when entering them into Excel.
+- **Weighted Total:** The `Total` column (Column N in Excel) should match the calculated weighted total from the Markdown file.
+- **Automation Preference:** Use the provided Python automation scripts (e.g., using `openpyxl`) to perform the update. This ensures name mapping and scale conversions are error-free. 
+    > *Note: Ensure the Excel file is closed before running update scripts to avoid permission errors.*
+
+---
+
+## 5. Best Practices for Automated Evaluators
 
 - **Validate Table Rigor:** Run regular syntax checks to ensure and confirm that markdown pipes (`|`) match the exact table headers across all rows.
 - **Enforce Contrast:** If an essay utilizes highly repetitive generic boilerplate templates (e.g., standard tiered architecture diagrams without custom logic changes), reflect this with moderate scores in *Innovativeness* (6–7) and *Innovation and Creativity* (6–7).
